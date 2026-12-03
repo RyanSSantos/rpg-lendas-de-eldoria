@@ -57,6 +57,10 @@ public class Batalha implements ObservavelBatalha {
         return estadoAtual instanceof EstadoDerrota;
     }
 
+    public boolean isTurnoJogador() {
+        return estadoAtual instanceof EstadoAguardandoJogador;
+    }
+
     public int atacar() {
         int dano = estadoAtual.atacar(this);
         notificarObservadores();
@@ -72,6 +76,12 @@ public class Batalha implements ObservavelBatalha {
         boolean usada = estadoAtual.usarHabilidadeEspecial(this);
         notificarObservadores();
         return usada;
+    }
+
+    public int usarPocao(int recuperacao) {
+        int vidaRecuperada = estadoAtual.usarPocao(this, recuperacao);
+        notificarObservadores();
+        return vidaRecuperada;
     }
 
     @Override

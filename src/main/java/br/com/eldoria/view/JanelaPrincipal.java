@@ -69,16 +69,27 @@ public class JanelaPrincipal extends JFrame {
     private void iniciarBatalha(String tipoPersonagem) {
         try {
             jogoController.selecionarPersonagem(tipoPersonagem);
-            BatalhaController batalhaController = jogoController.iniciarBatalha("goblin");
-            if (telaBatalha != null) {
-                conteudo.remove(telaBatalha);
-            }
-            telaBatalha = new TelaBatalha(batalhaController, this::mostrarResultado);
-            conteudo.add(telaBatalha, TELA_BATALHA);
-            navegacao.show(conteudo, TELA_BATALHA);
+            exibirBatalha(jogoController.iniciarBatalha());
         } catch (IllegalArgumentException | IllegalStateException erro) {
             JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível iniciar", JOptionPane.WARNING_MESSAGE);
         }
+    }
+
+    private void exibirBatalha(BatalhaController batalhaController) {
+        if (telaBatalha != null) {
+            conteudo.remove(telaBatalha);
+        }
+        telaBatalha = new TelaBatalha(batalhaController, this::finalizarBatalha);
+        conteudo.add(telaBatalha, TELA_BATALHA);
+        navegacao.show(conteudo, TELA_BATALHA);
+    }
+
+    private void finalizarBatalha(boolean vitoria) {
+        if (vitoria && jogoController.avancarFase()) {
+            exibirBatalha(jogoController.getBatalhaController());
+            return;
+        }
+        mostrarResultado(vitoria);
     }
 
     private void mostrarResultado(boolean vitoria) {
@@ -97,8 +108,8 @@ public class JanelaPrincipal extends JFrame {
         JOptionPane.showMessageDialog(this,
                 "Escolha um herói e enfrente o inimigo por turnos.\n"
                         + "Atacar causa dano; Defender reduz o próximo golpe recebido.\n"
-                        + "A habilidade especial consome energia.\n"
-                        + "Derrote o inimigo antes que sua vida chegue a zero.",
+                        + "A habilidade especial consome energia; poções recuperam vida.\n"
+                        + "Vença as quatro fases, incluindo o confronto final contra o Dragão.",
                 "Como jogar", JOptionPane.INFORMATION_MESSAGE);
     }
 }

@@ -31,10 +31,13 @@ public class TelaBatalha extends JPanel implements ObservadorBatalha {
     private final JProgressBar energiaJogador;
     private final JProgressBar vidaInimigo;
     private final JLabel estado;
+    private final JLabel fase;
+    private final JLabel pocoes;
     private final JTextArea historico;
     private final JButton atacar;
     private final JButton defender;
     private final JButton especial;
+    private final JButton pocao;
     private boolean resultadoExibido;
 
     public TelaBatalha(BatalhaController batalha, Consumer<Boolean> aoTerminar) {
@@ -53,11 +56,20 @@ public class TelaBatalha extends JPanel implements ObservadorBatalha {
         cabecalho.setLayout(new BoxLayout(cabecalho, BoxLayout.Y_AXIS));
         JLabel titulo = EstiloEldoria.criarTitulo("Batalha", 30);
         titulo.setAlignmentX(CENTER_ALIGNMENT);
+        fase = EstiloEldoria.criarTexto(
+                "Fase " + batalha.getNumeroFase() + " de " + batalha.getTotalFases(), 16);
+        fase.setAlignmentX(CENTER_ALIGNMENT);
         estado = EstiloEldoria.criarTexto(batalha.getEstadoAtual(), 14);
         estado.setAlignmentX(CENTER_ALIGNMENT);
         cabecalho.add(titulo);
         cabecalho.add(Box.createVerticalStrut(5));
+        cabecalho.add(fase);
+        cabecalho.add(Box.createVerticalStrut(5));
         cabecalho.add(estado);
+        cabecalho.add(Box.createVerticalStrut(5));
+        pocoes = EstiloEldoria.criarTexto("", 14);
+        pocoes.setAlignmentX(CENTER_ALIGNMENT);
+        cabecalho.add(pocoes);
         add(cabecalho, BorderLayout.NORTH);
 
         JPanel combatentes = new JPanel(new BorderLayout(18, 0));
@@ -92,11 +104,18 @@ public class TelaBatalha extends JPanel implements ObservadorBatalha {
         atacar = EstiloEldoria.criarBotao("Atacar");
         defender = EstiloEldoria.criarBotao("Defender");
         especial = EstiloEldoria.criarBotao("Habilidade especial");
+        pocao = EstiloEldoria.criarBotao("Usar poção (40)");
         atacar.addActionListener(evento -> executarAcao(batalha::atacar));
         defender.addActionListener(evento -> executarAcao(batalha::defender));
         especial.addActionListener(evento -> executarAcao(() -> {
             if (!batalha.usarHabilidadeEspecial()) {
                 JOptionPane.showMessageDialog(this, "Energia insuficiente para usar a habilidade.",
+                        "Ação indisponível", JOptionPane.INFORMATION_MESSAGE);
+            }
+        }));
+        pocao.addActionListener(evento -> executarAcao(() -> {
+            if (!batalha.usarPocao()) {
+                JOptionPane.showMessageDialog(this, "Não há poções disponíveis ou sua vida já está cheia.",
                         "Ação indisponível", JOptionPane.INFORMATION_MESSAGE);
             }
         }));
@@ -106,6 +125,7 @@ public class TelaBatalha extends JPanel implements ObservadorBatalha {
         acoes.add(atacar);
         acoes.add(defender);
         acoes.add(especial);
+        acoes.add(pocao);
 
         JPanel rodape = new JPanel();
         rodape.setOpaque(false);
@@ -189,15 +209,20 @@ public class TelaBatalha extends JPanel implements ObservadorBatalha {
         vidaInimigo.setValue(batalha.getInimigo().getVidaAtual());
         vidaInimigo.setString(batalha.getInimigo().getVidaAtual() + " / " + batalha.getInimigo().getVidaMaxima());
         estado.setText(batalha.getEstadoAtual());
+        pocoes.setText("Poções disponíveis: " + batalha.getQuantidadePocoes());
         boolean emAndamento = !batalha.isEncerrada();
         atacar.setEnabled(emAndamento);
         defender.setEnabled(emAndamento);
         especial.setEnabled(emAndamento && jogador.getEnergiaAtual() >= Batalha.CUSTO_HABILIDADE_ESPECIAL);
+        pocao.setEnabled(emAndamento
+                && batalha.getQuantidadePocoes() > 0
+                && jogador.getVidaAtual() < jogador.getVidaMaxima());
     }
 
     private void executarAcao(Runnable acao) {
         try {
             acao.run();
+            atualizarInformacoes();
         } catch (IllegalArgumentException | IllegalStateException erro) {
             JOptionPane.showMessageDialog(this, erro.getMessage(), "Ação não realizada", JOptionPane.WARNING_MESSAGE);
         }

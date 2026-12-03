@@ -29,4 +29,13 @@ class EstadoAguardandoJogador implements EstadoBatalha {
         batalha.concluirAcaoJogador();
         return true;
     }
+
+    @Override
+    public int usarPocao(Batalha batalha, int recuperacao) {
+        int vidaRecuperada = batalha.recuperarVidaJogador(recuperacao);
+        if (vidaRecuperada > 0) {
+            batalha.concluirAcaoJogador();
+        }
+        return vidaRecuperada;
+    }
 }

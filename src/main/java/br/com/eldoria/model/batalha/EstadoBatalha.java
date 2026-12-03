@@ -19,6 +19,10 @@ interface EstadoBatalha {
         throw new IllegalStateException("Não é possível usar habilidade no estado: " + getNome());
     }
 
+    default int usarPocao(Batalha batalha, int recuperacao) {
+        throw new IllegalStateException("Não é possível usar poção no estado: " + getNome());
+    }
+
     default void executarTurnoInimigo(Batalha batalha) {
         throw new IllegalStateException("O turno do inimigo não pode ser executado no estado: " + getNome());
     }

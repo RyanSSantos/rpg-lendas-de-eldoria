@@ -60,6 +60,6 @@ public abstract class Combatente {
         if (quantidade < 0) {
             throw new IllegalArgumentException("A quantidade de vida não pode ser negativa.");
         }
-        vidaAtual = Math.min(vidaMaxima, vidaAtual + quantidade);
+        vidaAtual = (int) Math.min(vidaMaxima, (long) vidaAtual + quantidade);
     }
 }

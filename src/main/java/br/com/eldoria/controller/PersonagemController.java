@@ -2,13 +2,14 @@ package br.com.eldoria.controller;
 
 import br.com.eldoria.model.personagem.Personagem;
 import br.com.eldoria.patterns.factory.PersonagemFactory;
+import br.com.eldoria.patterns.factory.PersonagemFactoryPadrao;
 
 public class PersonagemController {
     private final PersonagemFactory personagemFactory;
     private Personagem personagemSelecionado;
 
     public PersonagemController() {
-        this(new PersonagemFactory());
+        this(new PersonagemFactoryPadrao());
     }
 
     public PersonagemController(PersonagemFactory personagemFactory) {

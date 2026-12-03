@@ -6,6 +6,7 @@ import br.com.eldoria.model.item.Inventario;
 import br.com.eldoria.model.item.Pocao;
 import br.com.eldoria.model.personagem.Personagem;
 import br.com.eldoria.patterns.factory.InimigoFactory;
+import br.com.eldoria.patterns.factory.InimigoFactoryPadrao;
 
 import java.util.List;
 
@@ -23,7 +24,7 @@ public class JogoController {
     private int faseAtual;
 
     public JogoController() {
-        this(new PersonagemController(), new InimigoFactory());
+        this(new PersonagemController(), new InimigoFactoryPadrao());
     }
 
     public JogoController(PersonagemController personagemController, InimigoFactory inimigoFactory) {

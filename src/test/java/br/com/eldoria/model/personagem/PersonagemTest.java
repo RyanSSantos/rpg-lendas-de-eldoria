@@ -19,6 +19,10 @@ class PersonagemTest {
         guerreiro.restaurarVida(999);
         assertEquals(guerreiro.getVidaMaxima(), guerreiro.getVidaAtual());
         assertTrue(guerreiro.estaVivo());
+
+        guerreiro.receberDano(1);
+        guerreiro.restaurarVida(Integer.MAX_VALUE);
+        assertEquals(guerreiro.getVidaMaxima(), guerreiro.getVidaAtual());
     }
 
     @Test
@@ -39,6 +43,9 @@ class PersonagemTest {
         assertEquals(20, guerreiro.getEnergiaAtual());
 
         guerreiro.restaurarEnergia(999);
+        assertEquals(guerreiro.getEnergiaMaxima(), guerreiro.getEnergiaAtual());
+        guerreiro.consumirEnergia(1);
+        guerreiro.restaurarEnergia(Integer.MAX_VALUE);
         assertEquals(guerreiro.getEnergiaMaxima(), guerreiro.getEnergiaAtual());
         assertThrows(IllegalArgumentException.class, () -> guerreiro.consumirEnergia(-1));
         assertThrows(IllegalArgumentException.class, () -> guerreiro.restaurarEnergia(-1));

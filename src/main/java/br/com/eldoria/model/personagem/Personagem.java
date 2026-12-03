@@ -86,6 +86,6 @@ public abstract class Personagem extends Combatente {
         if (quantidade < 0) {
             throw new IllegalArgumentException("A quantidade de energia não pode ser negativa.");
         }
-        energiaAtual = Math.min(energiaMaxima, energiaAtual + quantidade);
+        energiaAtual = (int) Math.min(energiaMaxima, (long) energiaAtual + quantidade);
     }
 }

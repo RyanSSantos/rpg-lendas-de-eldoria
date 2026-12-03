@@ -7,8 +7,11 @@ import br.com.eldoria.model.inimigo.Orc;
 import br.com.eldoria.model.personagem.Arqueiro;
 import br.com.eldoria.model.personagem.Guerreiro;
 import br.com.eldoria.model.personagem.Mago;
+import br.com.eldoria.model.personagem.Personagem;
 import br.com.eldoria.patterns.factory.InimigoFactory;
+import br.com.eldoria.patterns.factory.InimigoFactoryPadrao;
 import br.com.eldoria.patterns.factory.PersonagemFactory;
+import br.com.eldoria.patterns.factory.PersonagemFactoryPadrao;
 import br.com.eldoria.patterns.strategy.AtaqueMago;
 import org.junit.jupiter.api.Test;
 
@@ -17,8 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertInstanceOf;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class FactoryAndStrategyTest {
-    private final PersonagemFactory personagemFactory = new PersonagemFactory();
-    private final InimigoFactory inimigoFactory = new InimigoFactory();
+    private final PersonagemFactory personagemFactory = new PersonagemFactoryPadrao();
+    private final InimigoFactory inimigoFactory = new InimigoFactoryPadrao();
 
     @Test
     void factoriesCriamCadaTipoConhecido() {
@@ -38,6 +41,19 @@ class FactoryAndStrategyTest {
         assertThrows(IllegalArgumentException.class, () -> personagemFactory.criarPersonagem("ladino"));
         assertThrows(IllegalArgumentException.class, () -> inimigoFactory.criarInimigo(" "));
         assertThrows(IllegalArgumentException.class, () -> inimigoFactory.criarInimigo("ciclope"));
+    }
+
+    @Test
+    void metodoDeFabricaPermiteEspecializarCriacaoPorSubclasse() {
+        PersonagemFactory fabricaEspecializada = new PersonagemFactory() {
+            @Override
+            protected Personagem criarPersonagemPorTipo(String tipoNormalizado) {
+                assertEquals("mago", tipoNormalizado);
+                return new Mago();
+            }
+        };
+
+        assertInstanceOf(Mago.class, fabricaEspecializada.criarPersonagem(" MAGO "));
     }
 
     @Test

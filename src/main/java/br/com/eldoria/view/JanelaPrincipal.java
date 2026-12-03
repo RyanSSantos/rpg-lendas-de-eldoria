@@ -4,6 +4,7 @@ import br.com.eldoria.controller.BatalhaController;
 import br.com.eldoria.controller.JogoController;
 import br.com.eldoria.model.personagem.Personagem;
 import br.com.eldoria.patterns.factory.PersonagemFactory;
+import br.com.eldoria.patterns.factory.PersonagemFactoryPadrao;
 import br.com.eldoria.view.telas.TelaBatalha;
 import br.com.eldoria.view.telas.TelaInicial;
 import br.com.eldoria.view.telas.TelaResultado;
@@ -44,7 +45,7 @@ public class JanelaPrincipal extends JFrame {
                 this::mostrarSelecao,
                 this::mostrarComoJogar,
                 this::dispose);
-        PersonagemFactory fabricaPersonagens = new PersonagemFactory();
+        PersonagemFactory fabricaPersonagens = new PersonagemFactoryPadrao();
         List<Personagem> opcoesPersonagens = List.of(
                 fabricaPersonagens.criarPersonagem("guerreiro"),
                 fabricaPersonagens.criarPersonagem("mago"),

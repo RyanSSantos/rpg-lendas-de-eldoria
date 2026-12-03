@@ -58,6 +58,22 @@ class JogoControllerTest {
         assertInstanceOf(Dragao.class, batalha.getInimigo());
     }
 
+    @Test
+    void recuperaVinteECincoPontosDeVidaEntreFases() {
+        JogoController jogo = new JogoController();
+        var personagem = jogo.selecionarPersonagem("guerreiro");
+        personagem.receberDano(60);
+        BatalhaController batalha = jogo.iniciarBatalha();
+
+        batalha.atacar();
+        batalha.atacar();
+        int vidaAntesDaRecompensa = personagem.getVidaAtual();
+
+        assertTrue(jogo.avancarFase());
+        assertEquals(Math.min(personagem.getVidaMaxima(), vidaAntesDaRecompensa + 25),
+                personagem.getVidaAtual());
+    }
+
     private void vencerFase(BatalhaController batalha) {
         int turnos = 0;
         while (!batalha.isEncerrada() && turnos++ < 30) {

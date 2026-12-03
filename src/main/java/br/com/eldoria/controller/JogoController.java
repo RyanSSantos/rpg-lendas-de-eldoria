@@ -64,7 +64,7 @@ public class JogoController {
         }
 
         Personagem personagem = personagemController.getPersonagemSelecionado();
-        personagem.restaurarVida(Math.max(1, personagem.getVidaMaxima() / 4));
+        personagem.restaurarVida(CURA_ENTRE_FASES);
         personagem.restaurarEnergia(ENERGIA_ENTRE_FASES);
         inventario.adicionarPocoes(1);
         faseAtual++;

@@ -63,8 +63,3 @@ O projeto separa responsabilidades em MVC:
 ## Testes
 
 Os testes JUnit 5 ficam em `src/test/java/` e cobrem factories, estratégias, atributos, energia, inventário, poções, turnos, estados finais, notificações e progressão. Execute-os com `mvn test`.
-
-## Documentação adicional
-
-- [Resumo do desenvolvimento](docs/RESUMO_DESENVOLVIMENTO.md)
-- [Diagrama de classes PlantUML](docs/diagrama-classes.puml)
